@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歐洲小鎮與古典書店 - 3D 互動漫步</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    body {
+      overflow: hidden;
+      background-color: #1c242b;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    #canvas-container {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+
+    /* 操作指南 UI */
+    #controls-hud {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(34, 27, 22, 0.78);
+      backdrop-filter: blur(8px);
+      color: #f6efe6;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(235, 205, 165, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 10;
+    }
+    #controls-hud h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f3c677;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    #controls-hud p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e6dcd0;
+    }
+    .key-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff;
+      margin: 0 2px;
+    }
+
+    /* 互動開門提示框 */
+    #door-prompt {
+      position: fixed;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(42, 28, 18, 0.9);
+      border: 2px solid #e5b365;
+      color: #fff8ee;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 20;
+      cursor: pointer;
+    }
+    #door-prompt.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    #door-prompt .key-badge {
+      background: #e5b365;
+      color: #2a1c12;
+      border: none;
+      font-size: 14px;
+      padding: 2px 8px;
+    }
+
+    /* 狀態提示（室外/室內） */
+    #location-badge {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(34, 27, 22, 0.78);
+      backdrop-filter: blur(8px);
+      color: #f3c677;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 205, 165, 0.35);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div id="controls-hud">
+    <h1>歐洲古典小鎮漫步</h1>
+    <p><span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span> 或 <span class="key-badge">↑</span><span class="key-badge">↓</span><span class="key-badge">←</span><span class="key-badge">→</span> 移動主角</p>
+    <p><span class="key-badge">E</span> 或點擊提示：開關書店大門</p>
+  </div>
+
+  <div id="location-badge">📍 小鎮中央廣場</div>
+
+  <div id="door-prompt">
+    按 <span class="key-badge">E</span> 打開書店大門
+  </div>
+
+  <!-- 載入 Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- 載入場景與角色建構模組 -->
+  <script src="scene.js"></script>
+  <!-- 載入主程式迴圈、碰撞與控制邏輯 -->
+  <script src="sketch.js"></script>
+</body>
+</html>
