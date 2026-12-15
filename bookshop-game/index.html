@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古典書店試煉 — 歐洲歷史問答</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    body {
+      background-color: #1f1610;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    #game-wrapper {
+      position: relative;
+      width: 960px;
+      height: 540px;
+      border: 4px solid #c99649;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      background: #2b1d14;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 頂部狀態列 */
+    #top-hud {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(32, 21, 14, 0.85);
+      border: 1px solid #d4a359;
+      color: #f8eedc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* 互動提示條 */
+    #action-hint {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(38, 24, 15, 0.92);
+      border: 2px solid #e5b365;
+      color: #fff6e5;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      display: none;
+      z-index: 10;
+    }
+
+    /* 問答對話彈窗 */
+    #quiz-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 10, 7, 0.72);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+    #quiz-box {
+      width: 560px;
+      background: #fdf6e9;
+      border: 4px solid #8c5828;
+      border-radius: 14px;
+      padding: 26px 30px;
+      color: #2c1d12;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    #keeper-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #9e472a;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    #question-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    #options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      background: #efe1c6;
+      border: 2px solid #b58952;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #2c1d12;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #e3c896;
+      transform: translateX(4px);
+    }
+    .option-btn.correct {
+      background: #4f8a5b;
+      border-color: #2f5c38;
+      color: #fff;
+    }
+    .option-btn.wrong {
+      background: #b84339;
+      border-color: #7d251e;
+      color: #fff;
+    }
+    #quiz-feedback {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 22px;
+      color: #5c3a21;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+    <div id="top-hud">
+      <div class="hud-pill">← → 左右方向鍵移動 ｜ 靠近關主按空白鍵或 E 答題</div>
+      <div class="hud-pill" id="score-hud">已通過關主：0 / 3 ｜ 得分：0</div>
+    </div>
+
+    <div id="action-hint">按 空白鍵 或 E 與關主對話</div>
+
+    <div id="quiz-modal">
+      <div id="quiz-box">
+        <div id="keeper-title">第一關關主・古羅馬史學家</div>
+        <div id="question-text">題目載入中...</div>
+        <div id="options-list"></div>
+        <div id="quiz-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
